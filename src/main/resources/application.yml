@@ -1,0 +1,24 @@
+spring.application.name: SpringKeyloack
+
+# Security config
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://127.0.0.1:8080/realms/SpringKeyloackRealm
+          jwk-set-uri: ${spring.security.oauth2.resourceserver.jwt.issuer-uri}/protocol/openid-connect/certs
+
+# JWT Config
+jwt:
+  auth:
+    converter:
+      resource-id: my-app-client
+      principal-attribute: principal_username
+
+logging:
+  level:
+    org.springframework.security: TRACE
+
+server:
+  port: 8081
